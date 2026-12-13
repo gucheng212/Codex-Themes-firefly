@@ -1,2 +1,55 @@
-# codex-themes
-Codex 桌面端深色主题合集 · 塔卫二「夜航」动态背景与流萤「末光」静态立绘，附主题包、原生配色和预览图。
+# Codex Themes  ·  夜航与末光
+
+两款适合 Codex 桌面端的非官方深色主题。**夜航**让天光沿着塔卫二的地平线移动，**末光**把流萤的银发与青绿光翼留在阅读区右侧。
+
+| 主题 | 背景 | 完整主题包 | 仅原生配色 |
+| --- | --- | --- | --- |
+| 塔卫二 · 夜航 | 28 秒无声循环 · 1280 × 720 | [下载夜航](https://github.com/gucheng212/codex-themes/raw/refs/heads/main/talos-night.codex-theme) | [Nord · 冰蓝](talos-night.txt) |
+| 流萤 · 末光 | 静态立绘 · 窄屏渐隐 | [下载末光](https://github.com/gucheng212/codex-themes/raw/refs/heads/main/firefly-afterflare.codex-theme) | [Tokyo Night · 萤绿](firefly-afterflare.txt) |
+
+[下载完整合集](https://github.com/gucheng212/codex-themes/archive/refs/heads/main.zip) · [安装与还原](#安装与还原) · [文件校验](SHA256SUMS.txt)
+
+## 塔卫二 · 夜航
+
+深空蓝底色，冰蓝标题和暖杏高光。两侧轨道围绕对话区展开，正文区域加深以保持阅读对比度。
+
+![夜航对话预览](talos-night.png)
+
+## 流萤 · 末光
+
+银白正文配薄荷绿，淡紫花丛与光翼从左下角延伸。对话页降低立绘亮度，代码块保留独立的深色底。
+
+![末光对话预览](firefly-afterflare.png)
+
+以上为离线示例截图。预览页的导航按钮和示例对话仅用于展示，客户端版本、窗口尺寸以及管理器设置会影响实际效果。
+
+## 安装与还原
+
+### 已有兼容的 Theme Studio
+
+下载所需的 `.codex-theme` 文件，使用 Theme Studio 导入，选择深色外观后在主题菜单中切换。若浏览器打开了文件内容，可使用「另存为」并保留原扩展名。夜航的暂停、静帧与控制面板功能取决于管理器版本。
+
+### 首次使用完整主题
+
+本仓库只提供主题资源。完整背景需要支持 `.codex-theme` 的第三方 Theme Studio，可参考[归航项目](https://github.com/castlale/guihang-codex-theme)中的安装说明。每个主题包都已包含所需背景图片。
+
+如使用带有 `studio/scripts/import-theme.mjs` 的兼容版本，可将两个主题包放在该项目根目录，在该目录执行以下导入命令。
+
+```sh
+node studio/scripts/import-theme.mjs --input talos-night.codex-theme
+node studio/scripts/import-theme.mjs --input firefly-afterflare.codex-theme
+node studio/scripts/theme.mjs list
+```
+
+在管理器中选择「塔卫二 · 夜航」或「流萤 · 末光」。需要还原时使用管理器的恢复原生外观功能，完全退出客户端后从原版入口启动。手动导入的原生配色需在外观设置中单独切回。
+
+### 只使用原生配色
+
+打开表格中的配色文件，复制以 `codex-theme-v1:` 开头的整行，在支持配色导入的 Codex 外观设置中粘贴。原生配色只调整颜色和字体，不包含背景和界面装饰。
+
+## 素材与致谢
+
+- 制作与测试参考了 [castlale/guihang-codex-theme](https://github.com/castlale/guihang-codex-theme/tree/c3500a3275a0280903ea35715b91bff4b92b3286) 的 Theme Studio 5.3.0。保留[原 MIT 许可](THIRD-PARTY-NOTICES.txt)。
+- 夜航的背景取自《明日方舟：终末地》佩丽卡与塔卫二视频素材，主题包内使用无声 WebP 循环。
+- 末光参考《崩坏：星穹铁道》[无名太空狂想「流萤•末光」](https://www.bilibili.com/video/BV1DACxzEEy1/)及 [TapTap 立绘图文](https://www.taptap.cn/moment/880842739590105385?group_id=311675)。
+- 本项目为非官方主题。游戏角色、图像、视频及商标归各自权利人所有，第三方代码许可不涵盖这些素材。
