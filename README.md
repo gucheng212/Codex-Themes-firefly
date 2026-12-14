@@ -4,10 +4,10 @@
 
 | 主题 | 背景 | 完整主题包 | 仅原生配色 |
 | --- | --- | --- | --- |
-| 塔卫二 · 夜航 | 28 秒无声循环 · 1280 × 720 | [下载夜航](https://github.com/gucheng212/codex-themes/raw/refs/heads/main/talos-night.codex-theme) | [Nord · 冰蓝](talos-night.txt) |
-| 流萤 · 末光 | 静态立绘 · 窄屏渐隐 | [下载末光](https://github.com/gucheng212/codex-themes/raw/refs/heads/main/firefly-afterflare.codex-theme) | [Tokyo Night · 萤绿](firefly-afterflare.txt) |
+| 塔卫二 · 夜航 | 28 秒无声循环 · 1280 × 720 | [下载夜航](https://github.com/gucheng212/Codex-Themes-moguang/raw/refs/heads/main/talos-night.codex-theme) | [Nord · 冰蓝](talos-night.txt) |
+| 流萤 · 末光 | 静态立绘 · 窄屏渐隐 | [下载末光](https://github.com/gucheng212/Codex-Themes-moguang/raw/refs/heads/main/firefly-afterflare.codex-theme) | [Tokyo Night · 萤绿](firefly-afterflare.txt) |
 
-[下载完整合集](https://github.com/gucheng212/codex-themes/archive/refs/heads/main.zip) · [安装与还原](#安装与还原) · [文件校验](SHA256SUMS.txt)
+[下载完整合集](https://github.com/gucheng212/Codex-Themes-moguang/archive/refs/heads/main.zip) · [安装与还原](#安装与还原) · [文件校验](SHA256SUMS.txt)
 
 ## 塔卫二 · 夜航
 
@@ -22,6 +22,8 @@
 ## 流萤 · 末光
 
 银白正文配薄荷绿，淡紫花丛与光翼从左下角延伸。对话页降低立绘亮度，代码块保留独立的深色底。
+
+**1.0.1 · 2026-12-15**　移除了「正在思考」「正在创建提交内容」等状态文字及图标背后的深色底块，让立绘自然透出。已安装旧版的用户可重新导入末光主题包并应用。
 
 ![末光对话预览](firefly-afterflare.png)
 
