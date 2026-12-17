@@ -4,7 +4,7 @@
 
 ## 安装
 
-1. [下载仓库 ZIP](https://github.com/gucheng212/Codex-Themes-moguang/archive/refs/heads/main.zip) 并解压。请先按[主题说明](../../README.md#安装与还原)将 `talos-night.codex-theme` 导入兼容的 Theme Studio。
+1. [下载仓库 ZIP](https://github.com/gucheng212/Codex-Themes-firefly/archive/refs/heads/main.zip) 并解压。请先按[主题说明](../../README.md#安装与还原)将 `talos-night.codex-theme` 导入兼容的 Theme Studio。
 2. 在 Theme Studio 根目录运行 `node studio/scripts/theme.mjs list`，确认有 `talos-night`。需要 Node.js 22.15 或更高版本，启动器按 Windows 默认路径查找 `%ProgramFiles%\nodejs\node.exe`。管理器需要有 `platform-runtime.mjs`、`theme-core.mjs` 和 `theme.mjs`。
 3. 先备份同名文件。将本目录中的 `Codex · 夜航.exe` 放到 Theme Studio 根目录，将 `studio/scripts/launch-night.mjs` 放到管理器的同名相对路径。保留管理器现有的其他文件。也可以把本目录下的 `src` 一并复制到根目录，在本地构建。
 4. 首次启动前保存工作并从托盘完全退出普通版客户端。双击 `Codex · 夜航.exe`。如已有使用此管理器的默认窗口，启动器会复用它。可在开始菜单或桌面创建指向该程序的「Codex · 夜航」快捷方式。

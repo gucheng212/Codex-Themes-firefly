@@ -4,10 +4,10 @@
 
 | 主题 | 背景 | 完整主题包 | 仅原生配色 |
 | --- | --- | --- | --- |
-| 塔卫二 · 夜航 | 28 秒无声循环 · 1280 × 720 | [下载夜航](https://github.com/gucheng212/Codex-Themes-moguang/raw/refs/heads/main/talos-night.codex-theme) | [Nord · 冰蓝](talos-night.txt) |
-| 流萤 · 末光 | 静态立绘 · 窄屏渐隐 | [下载末光](https://github.com/gucheng212/Codex-Themes-moguang/raw/refs/heads/main/firefly-afterflare.codex-theme) | [Tokyo Night · 萤绿](firefly-afterflare.txt) |
+| 塔卫二 · 夜航 | 28 秒无声循环 · 1280 × 720 | [下载夜航](https://github.com/gucheng212/Codex-Themes-firefly/raw/refs/heads/main/talos-night.codex-theme) | [Nord · 冰蓝](talos-night.txt) |
+| 流萤 · 末光 | 静态立绘 · 窄屏渐隐 | [下载末光](https://github.com/gucheng212/Codex-Themes-firefly/raw/refs/heads/main/firefly-afterflare.codex-theme) | [Tokyo Night · 萤绿](firefly-afterflare.txt) |
 
-[下载完整合集](https://github.com/gucheng212/Codex-Themes-moguang/archive/refs/heads/main.zip) · [安装与还原](#安装与还原) · [文件校验](SHA256SUMS.txt)
+[下载完整合集](https://github.com/gucheng212/Codex-Themes-firefly/archive/refs/heads/main.zip) · [安装与还原](#安装与还原) · [文件校验](SHA256SUMS.txt)
 
 ## 塔卫二 · 夜航
 
@@ -25,6 +25,8 @@
 
 银白正文配薄荷绿，淡紫花丛与光翼从左下角延伸。对话页降低立绘亮度，代码块保留独立的深色底。
 
+**[Windows 流萤启动器及源码](windows/firefly/README.md)**　使用默认配置启动末光，自动修复客户端升级后失效的快捷方式，并同步 ChatGPT 官方图标。需要兼容的 Theme Studio。请按说明保留启动器旁边的「设计」文件夹。
+
 **1.0.2 · 2026-12-17**　侧栏和标签页用左侧薄荷绿细线标记选中项，右侧留给原生按钮，避免蝶翼与图标重叠。正文标题前的蝶翼仍然保留。
 
 **1.0.1 · 2026-12-15**　移除了「正在思考」「正在创建提交内容」等状态文字及图标背后的深色底块，让立绘自然透出。已安装旧版的用户可重新导入末光主题包并应用。
@@ -41,7 +43,7 @@
 
 ### 首次使用完整主题
 
-本仓库提供两款主题资源，以及可选的 Windows 夜航启动器和源码。完整背景需要支持 `.codex-theme` 的第三方 Theme Studio，可参考[归航项目](https://github.com/castlale/guihang-codex-theme)中的安装说明。每个主题包都已包含所需背景图片。
+本仓库提供两款主题资源，以及可选的 Windows 夜航、流萤启动器及源码。完整背景需要支持 `.codex-theme` 的第三方 Theme Studio，可参考[归航项目](https://github.com/castlale/guihang-codex-theme)中的安装说明。每个主题包都已包含所需背景图片。
 
 如使用带有 `studio/scripts/import-theme.mjs` 的兼容版本，可将两个主题包放在该项目根目录，在该目录执行以下导入命令。
 
