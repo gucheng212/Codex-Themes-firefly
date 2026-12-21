@@ -7,7 +7,7 @@ using System.Reflection;
 [assembly: AssemblyTitle("Codex · 夜航")]
 [assembly: AssemblyDescription("本地夜航主题启动器，使用 Codex 默认配置")]
 [assembly: AssemblyProduct("塔卫二 · 晨昏线 Studio")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 internal static class NightLauncher {
   static void LogError(Exception e) {
     try {
@@ -38,7 +38,7 @@ internal static class NightLauncher {
         string home=AppDomain.CurrentDomain.BaseDirectory;
         string node=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"nodejs","node.exe");
         string script=Path.Combine(home,"studio","scripts","launch-night.mjs");
-        if(!File.Exists(script)||!File.Exists(node))throw new FileNotFoundException();
+        if(!File.Exists(script)||!File.Exists(node)||!File.Exists(Path.Combine(Path.GetDirectoryName(script),"windows-package.mjs")))throw new FileNotFoundException();
         var start=new ProcessStartInfo(node,"\""+script+"\""+(check?" --check":""));
         start.WorkingDirectory=home;
         start.UseShellExecute=false;
@@ -51,7 +51,9 @@ internal static class NightLauncher {
       }
       if(result==0 || check) return result;
       string message;
-      if(result==20)message="检测到普通版或独立版仍在后台运行。请保存工作，从系统托盘完全退出所有 ChatGPT / Codex 实例，然后再点「Codex · 夜航」。只关闭窗口可能会保留后台进程。";
+      if(result==26)message="当前 ChatGPT 缺少 Windows 程序包身份，Skydive 无法打开。请先保存工作，从任务栏右下角托盘完全退出 ChatGPT，再打开「Codex · 夜航」。";
+      else if(result==27)message="无法验证 ChatGPT 商店入口或进程身份。请检查 Microsoft Store 版 ChatGPT 已安装并完成更新，再重试。";
+      else if(result==20)message="检测到普通版或独立版仍在后台运行。请保存工作，从系统托盘完全退出所有 ChatGPT / Codex 实例，然后再点「Codex · 夜航」。只关闭窗口可能会保留后台进程。";
       else if(result==21)message="夜航需要的本机端口已被占用。本次没有打开其他窗口。请退出旧主题管理器后再试。";
       else if(result==22)message="夜航管理器启动失败。请检查客户端是否已完全退出，并查看主题目录中的 README.md。";
       else message="无法定位 Node.js、已签名的 Codex 桌面客户端或夜航主题文件。请确认这些文件仍在原位。";

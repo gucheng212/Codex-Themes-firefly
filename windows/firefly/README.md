@@ -1,4 +1,4 @@
-# 流萤 · 末光启动器｜Windows
+# 流萤 · 末光启动器 1.2.0｜Windows
 
 [下载完整仓库](https://github.com/gucheng212/Codex-Themes-firefly/archive/refs/heads/main.zip) · [查看启动器源码](设计/FireflyLauncher.cs) · [查看快捷方式修复源码](设计/ChatGptLinks.cs) · [SHA-256 校验值](../../SHA256SUMS.txt)
 
@@ -10,7 +10,7 @@
 
 1. 解压仓库。按[主题说明](../../README.md#安装与还原)把 `firefly-afterflare.codex-theme` 导入 Theme Studio。在管理器根目录运行 `node studio/scripts/theme.mjs list`，确认列表中有 `firefly-afterflare`。
 2. 启动器会在上一级目录查找名为 `塔卫二 · 晨昏线 Studio` 的管理器。按下图放置文件。复制本仓库的整个 `windows/firefly` 文件夹，保留里面的 `设计` 子目录。外层的 `firefly` 文件夹可改名为「流萤 · 末光」。
-3. 将[共用启动脚本](../night/studio/scripts/launch-night.mjs)放入管理器的 `studio/scripts`。若已安装本仓库的夜航启动器且脚本相同，可跳过。替换已有文件前请备份。脚本通过 `--firefly` 选择末光，无需安装夜航主题或夜航程序。
+3. 先备份已有文件，再将[共用脚本](../night/studio/scripts)中的 `launch-night.mjs`、`start-theme.mjs`、`windows-package.mjs` 一并放入管理器的 `studio/scripts`，保留其他文件。若管理器有自定义改动，先合并 `start-theme.mjs`。已安装夜航 1.2.0 的同版脚本时可跳过。无需安装夜航主题或夜航程序。
 
 ```text
 同一父目录/
@@ -25,6 +25,8 @@
    └─ studio/
       ├─ scripts/
       │  ├─ launch-night.mjs
+      │  ├─ start-theme.mjs
+      │  ├─ windows-package.mjs
       │  ├─ platform-runtime.mjs
       │  ├─ theme-core.mjs
       │  └─ theme.mjs
@@ -33,6 +35,10 @@
 ```
 
 首次使用前保存工作，从系统托盘完全退出原版客户端，再双击 `Codex · 流萤.exe`。已有受支持的主题窗口时，启动器会尝试复用它。可为启动器创建名为「ChatGPT」或「Codex · 流萤」的桌面快捷方式。管理器使用本机回环调试连接，请仅在可信设备上使用，勿开放调试端口。
+
+## Skydive
+
+1.2.0 通过商店程序包的 `chatgpt-desktop.exe` 入口启动，并检查主进程的程序包身份。升级后先从托盘完全退出旧进程，再打开流萤。正常启动时退出码 26 表示已有进程缺少匹配的程序包身份，27 表示无法确认入口或进程身份。遇到后者请检查商店版 ChatGPT 是否已完成更新。
 
 ## 自动修复范围
 

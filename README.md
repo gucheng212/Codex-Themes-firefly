@@ -9,9 +9,17 @@
 
 [下载完整合集](https://github.com/gucheng212/Codex-Themes-firefly/archive/refs/heads/main.zip) · [安装与还原](#安装与还原) · [文件校验](SHA256SUMS.txt)
 
+## Windows 启动器 1.2.0 · Skydive 兼容更新
+
+修复通过主题启动后打开 Skydive 时出现的「该进程没有程序包标识符」。[流萤](windows/firefly/README.md)和[夜航](windows/night/README.md)现在使用 Microsoft Store 注册的 ChatGPT 入口，启动后核对进程的程序包身份，保留官方图标与快捷方式自动修复功能。
+
+**从旧版升级**　先备份现有启动器和脚本，保存工作并从系统托盘完全退出 ChatGPT。替换所用的启动器和[共用目录](windows/night/studio/scripts)中的三个脚本（`launch-night.mjs`、`start-theme.mjs`、`windows-package.mjs`），脚本放入管理器的 `studio/scripts`。两个主题共用一份，单独使用流萤也需要这三个文件。重新从主题入口启动即可，不用重新导入主题。
+
+已在 Windows 商店版 OpenAI.Codex 26.1215.5372.0 和本项目适配的 Theme Studio 5.3.0 中测试。如果管理器另有修改，先对照合并 `start-theme.mjs`。本次更新不包含完整管理器。
+
 ## 塔卫二 · 夜航
 
-**2026-12-17 · [Windows 夜航启动器 1.1.0](windows/night/README.md)**　启动时检测当前用户安装的 ChatGPT 商店版本，自动修复旧版路径，同步官方原版图标。启动完成后复查快捷方式。需搭配已导入夜航的兼容 Theme Studio 使用。启动器与主题包分别更新。
+**[Windows 夜航启动器及源码](windows/night/README.md)**　启动时检测当前用户安装的 ChatGPT 商店版本，自动修复旧版路径，同步官方原版图标。启动完成后复查快捷方式。需搭配已导入夜航的兼容 Theme Studio 使用。启动器与主题包分别更新。
 
 深空蓝底色，冰蓝标题和暖杏高光。两侧轨道围绕对话区展开，正文区域加深以保持阅读对比度。
 
