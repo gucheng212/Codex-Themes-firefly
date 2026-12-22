@@ -16,9 +16,12 @@ function plan(app,rows,portFree,checkIdentity=hasPackage){
  const owners=rows.filter(r=>r.executable&&normalize(r.executable)===normalize(app)&&!/(?:^|\s)--type=/.test(r.command));
  const other=owners.filter(r=>r.command.includes('--user-data-dir'));
  if(other.some(r=>r.command.includes('TalosNightProfile')||/--remote-debugging-port=9335\b/.test(r.command)))return 'other-profile';
- const main=owners.find(r=>!r.command.includes('--user-data-dir'));
+ const defaults=owners.filter(r=>!r.command.includes('--user-data-dir'));
+ if(defaults.length>1)return 'quit-once';
+ const main=defaults[0];
  if(main){
    if(!checkIdentity(app,main.pid))return 'missing-identity';
+   if(/chatgpt-desktop\.exe(?:"|\s|$)/i.test(main.command))return 'quit-once';
    return /--remote-debugging-port=9335\b/.test(main.command)?'resume':'quit-once';
  }
  return portFree?'start':'busy';
@@ -46,7 +49,10 @@ function selftest(){
  assert.equal(plan(app,[row('ChatGPT.exe --type=renderer')],true),'start');
  assert.equal(plan(app,[row('ChatGPT.exe'),row('ChatGPT.exe --user-data-dir=TalosNightProfile')],false),'other-profile');
  assert.deepEqual(regular,['studio/scripts/theme.mjs','use',process.argv.includes('--firefly')?'firefly-afterflare':'talos-night']);
- console.log('13 startup checks passed');
+ assert.equal(plan(app,[row('chatgpt-desktop.exe --remote-debugging-port=9335')],false,()=>true),'quit-once');
+ assert.equal(plan(app,[row('ChatGPT.exe --remote-debugging-port=9335'),row('ChatGPT.exe type=click&tag=1')],false,()=>true),'quit-once');
+ assert.equal(registeredEntry('C:/Program Files/WindowsApps/'+full+'/app/ChatGPT.exe'),'OpenAI.Codex_2p2nqsd0c76g0!App');
+ console.log('16 startup checks passed');
 }
 async function launch(){
  const {findOfficialApp,processRows}=await import('./platform-runtime.mjs');
@@ -61,7 +67,7 @@ async function launch(){
    registeredEntry(app);
    action=plan(app,processRows(),await freePort());
  } catch {return 27}
- if(process.argv.includes('--check')){console.log(JSON.stringify({app,action,theme,profile:'default',entry:'chatgpt-desktop.exe'}));return 0}
+ if(process.argv.includes('--check')){console.log(JSON.stringify({app,action,theme,profile:'default',entry:registeredEntry(app)}));return 0}
  if(action==='missing-identity')return 26;
  if(action==='other-profile'||action==='quit-once')return 20;
  if(action==='busy')return 21;

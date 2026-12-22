@@ -9,13 +9,13 @@
 
 [下载完整合集](https://github.com/gucheng212/Codex-Themes-firefly/archive/refs/heads/main.zip) · [安装与还原](#安装与还原) · [文件校验](SHA256SUMS.txt)
 
-## Windows 启动器 1.2.0 · Skydive 兼容更新
+## Windows 启动器 1.2.1 · 修复通知打开普通窗口的问题
 
-修复通过主题启动后打开 Skydive 时出现的「该进程没有程序包标识符」。[流萤](windows/firefly/README.md)和[夜航](windows/night/README.md)现在使用 Microsoft Store 注册的 ChatGPT 入口，启动后核对进程的程序包身份，保留官方图标与快捷方式自动修复功能。
+[流萤](windows/firefly/README.md)和[夜航](windows/night/README.md)改用与系统通知一致的商店应用入口。主题窗口已打开时，点击 Codex 完成通知可复用这个窗口，由客户端跳转到对应会话。继续检查 Skydive 所需的程序包身份，保留官方图标与快捷方式修复。
 
-**从旧版升级**　先备份现有启动器和脚本，保存工作并从系统托盘完全退出 ChatGPT。替换所用的启动器和[共用目录](windows/night/studio/scripts)中的三个脚本（`launch-night.mjs`、`start-theme.mjs`、`windows-package.mjs`），脚本放入管理器的 `studio/scripts`。两个主题共用一份，单独使用流萤也需要这三个文件。重新从主题入口启动即可，不用重新导入主题。
+**升级方法**　[下载完整合集](https://github.com/gucheng212/Codex-Themes-firefly/archive/refs/heads/main.zip)，备份现有启动器和共用文件。保存工作，从托盘完全退出 ChatGPT，然后更新所用的启动器，把[共用目录](windows/night/studio/scripts)中的 `launch-night.mjs`、`start-theme.mjs`、`windows-package.mjs` 和 `StoreActivation.exe` 一并放入管理器的 `studio/scripts`。双击主题入口重新启动。已安装两款主题时只需更新一份共用文件。无需重新导入主题包。
 
-已在 Windows 商店版 OpenAI.Codex 26.1215.5372.0 和本项目适配的 Theme Studio 5.3.0 中测试。如果管理器另有修改，先对照合并 `start-theme.mjs`。本次更新不包含完整管理器。
+仅替换启动器或下载主题包不会更新共用文件。管理器需另行安装，若改过 `start-theme.mjs`，请先对照合并。测试环境为 Windows 商店版 OpenAI.Codex 26.1215.9514.0 与本项目适配的 Theme Studio 5.3.0。
 
 ## 塔卫二 · 夜航
 

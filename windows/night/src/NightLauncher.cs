@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Diagnostics;
 using System.Threading;
@@ -7,7 +7,7 @@ using System.Reflection;
 [assembly: AssemblyTitle("Codex · 夜航")]
 [assembly: AssemblyDescription("本地夜航主题启动器，使用 Codex 默认配置")]
 [assembly: AssemblyProduct("塔卫二 · 晨昏线 Studio")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
 internal static class NightLauncher {
   static void LogError(Exception e) {
     try {
@@ -39,6 +39,7 @@ internal static class NightLauncher {
         string node=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"nodejs","node.exe");
         string script=Path.Combine(home,"studio","scripts","launch-night.mjs");
         if(!File.Exists(script)||!File.Exists(node)||!File.Exists(Path.Combine(Path.GetDirectoryName(script),"windows-package.mjs")))throw new FileNotFoundException();
+        if (!File.Exists(Path.Combine(Path.GetDirectoryName(script), "StoreActivation.exe"))) throw new FileNotFoundException();
         var start=new ProcessStartInfo(node,"\""+script+"\""+(check?" --check":""));
         start.WorkingDirectory=home;
         start.UseShellExecute=false;
@@ -56,7 +57,7 @@ internal static class NightLauncher {
       else if(result==20)message="检测到普通版或独立版仍在后台运行。请保存工作，从系统托盘完全退出所有 ChatGPT / Codex 实例，然后再点「Codex · 夜航」。只关闭窗口可能会保留后台进程。";
       else if(result==21)message="夜航需要的本机端口已被占用。本次没有打开其他窗口。请退出旧主题管理器后再试。";
       else if(result==22)message="夜航管理器启动失败。请检查客户端是否已完全退出，并查看主题目录中的 README.md。";
-      else message="无法定位 Node.js、已签名的 Codex 桌面客户端或夜航主题文件。请确认这些文件仍在原位。";
+      else message="请检查 Node.js 和主题目录，并将 1.2.1 的三个共用脚本和 StoreActivation.exe 一起放入管理器的 studio/scripts。";
       MessageBox.Show(message,title,MessageBoxButtons.OK,MessageBoxIcon.Information);
       return result;
     }

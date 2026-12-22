@@ -1,4 +1,4 @@
-# 流萤 · 末光启动器 1.2.0｜Windows
+# 流萤 · 末光启动器 1.2.1｜Windows
 
 [下载完整仓库](https://github.com/gucheng212/Codex-Themes-firefly/archive/refs/heads/main.zip) · [查看启动器源码](设计/FireflyLauncher.cs) · [查看快捷方式修复源码](设计/ChatGptLinks.cs) · [SHA-256 校验值](../../SHA256SUMS.txt)
 
@@ -10,7 +10,7 @@
 
 1. 解压仓库。按[主题说明](../../README.md#安装与还原)把 `firefly-afterflare.codex-theme` 导入 Theme Studio。在管理器根目录运行 `node studio/scripts/theme.mjs list`，确认列表中有 `firefly-afterflare`。
 2. 启动器会在上一级目录查找名为 `塔卫二 · 晨昏线 Studio` 的管理器。按下图放置文件。复制本仓库的整个 `windows/firefly` 文件夹，保留里面的 `设计` 子目录。外层的 `firefly` 文件夹可改名为「流萤 · 末光」。
-3. 先备份已有文件，再将[共用脚本](../night/studio/scripts)中的 `launch-night.mjs`、`start-theme.mjs`、`windows-package.mjs` 一并放入管理器的 `studio/scripts`，保留其他文件。若管理器有自定义改动，先合并 `start-theme.mjs`。已安装夜航 1.2.0 的同版脚本时可跳过。无需安装夜航主题或夜航程序。
+3. 先备份已有文件，再将[共用文件](../night/studio/scripts)中的 `launch-night.mjs`、`start-theme.mjs`、`windows-package.mjs` 和 `StoreActivation.exe` 一并放入管理器的 `studio/scripts`，保留其他文件。若管理器有自定义改动，先合并 `start-theme.mjs`。已安装夜航 1.2.1 的同版共用文件时可跳过。无需安装夜航主题或夜航程序。
 
 ```text
 同一父目录/
@@ -27,6 +27,7 @@
       │  ├─ launch-night.mjs
       │  ├─ start-theme.mjs
       │  ├─ windows-package.mjs
+      │  ├─ StoreActivation.exe
       │  ├─ platform-runtime.mjs
       │  ├─ theme-core.mjs
       │  └─ theme.mjs
@@ -36,9 +37,17 @@
 
 首次使用前保存工作，从系统托盘完全退出原版客户端，再双击 `Codex · 流萤.exe`。已有受支持的主题窗口时，启动器会尝试复用它。可为启动器创建名为「ChatGPT」或「Codex · 流萤」的桌面快捷方式。管理器使用本机回环调试连接，请仅在可信设备上使用，勿开放调试端口。
 
-## Skydive
+## 完成通知与 Skydive
 
-1.2.0 通过商店程序包的 `chatgpt-desktop.exe` 入口启动，并检查主进程的程序包身份。升级后先从托盘完全退出旧进程，再打开流萤。正常启动时退出码 26 表示已有进程缺少匹配的程序包身份，27 表示无法确认入口或进程身份。遇到后者请检查商店版 ChatGPT 是否已完成更新。
+版本升级后，先保存工作，从系统托盘完全退出所有 ChatGPT 实例，再从主题入口启动一次。默认窗口使用商店注册的 `OpenAI.Codex_2p2nqsd0c76g0!App`，与 Windows 完成通知共用同一入口。点击通知时，客户端负责定位会话，启动器不读取通知内容，也不修改通知设置。独立配置沿用原有启动方式。
+
+启动时仍会核对 Skydive 所需的 Windows 程序包身份。退出码 26 表示已有客户端缺少匹配的程序包身份，27 表示无法验证或激活商店入口。请先检查商店更新以及共用文件是否齐全。
+
+辅助程序与启动器均未签名。可在仓库的 [共用目录](../night/studio/scripts) 中打开 PowerShell，从 [StoreActivation.cs](../night/studio/scripts/StoreActivation.cs) 编译同名程序，替换管理器中的副本。
+
+```powershell
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /out:StoreActivation.exe StoreActivation.cs
+```
 
 ## 自动修复范围
 
@@ -68,4 +77,3 @@ node 设计/build-launcher.cjs (Join-Path $pkg.InstallLocation 'app') --stage
 & "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /codepage:65001 /out:设计\CheckChatGptLinks.exe 设计\CheckChatGptLinks.cs 设计\ChatGptLinks.cs
 if ($LASTEXITCODE -eq 0) { & '.\设计\CheckChatGptLinks.exe' }
 ```
-
